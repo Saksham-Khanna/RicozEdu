@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap');
+
+.landing-page {
+  --color-burgundy: #720d2c;
+  --color-burgundy-deep: #3a0616;
+  --color-maroon: #a51c48;
+  --color-gold: #d5a53b;
+  --color-gold-soft: #f4e6bf;
+  --color-soft: #f5f2f3;
+  --color-ink: #25212a;
+
+  font-family: "Inter", sans-serif;
+  color: var(--color-ink);
+  background-color: #ffffff;
+}
+
+.landing-page h1,
+.landing-page h2,
+.landing-page h3,
+.landing-page h4 {
+  font-family: "Bricolage Grotesque", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.landing-page .text-gradient {
+  background-image: linear-gradient(100deg, #720d2c 0%, #a51c48 55%, #d5a53b 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.landing-page .text-gradient-gold {
+  background-image: linear-gradient(100deg, #f4e6bf 0%, #d5a53b 60%, #e9b94c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.landing-page .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(114, 13, 44, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(114, 13, 44, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.landing-page .bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.landing-page .shadow-elev {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 30px 60px -20px rgba(58, 6, 22, 0.28),
+    0 12px 24px -12px rgba(58, 6, 22, 0.18);
+}
+.landing-page .scrollbar-none::-webkit-scrollbar { display: none; }
+.landing-page .scrollbar-none { scrollbar-width: none; }
+
+@keyframes landing-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes landing-spin-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes landing-pulse-soft {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes landing-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+.landing-page .animate-float {
+  animation: landing-float 7s ease-in-out infinite;
+}
+.landing-page .animate-float-slow {
+  animation: landing-float 11s ease-in-out infinite;
+}
+.landing-page .animate-spin-slow {
+  animation: spin 60s linear infinite;
+}
+.landing-page .animate-spin-slower-rev {
+  animation: landing-spin-rev 90s linear infinite;
+}
+.landing-page .animate-pulse-soft {
+  animation: landing-pulse-soft 3.2s ease-in-out infinite;
+}
+.landing-page .animate-flow {
+  animation: landing-flow 1.6s linear infinite;
+}
