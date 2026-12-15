@@ -13,6 +13,7 @@ test-results/
 dist/
 build/
 .output/
+.next/
 
 # Environment & Secret Files
 .env
