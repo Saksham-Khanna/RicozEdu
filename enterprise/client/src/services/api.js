@@ -8,11 +8,14 @@ export class ApiClientError extends Error {
   }
 }
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+
 export async function api(url, opts = {}) {
   const isFormData = opts.body instanceof FormData;
+  const fullUrl = url.startsWith("http") ? url : `${API_BASE}${url}`;
   let res;
   try {
-    res = await fetch(url, {
+    res = await fetch(fullUrl, {
       method: opts.method ?? "GET",
       headers: opts.body !== undefined && !isFormData ? { "Content-Type": "application/json" } : undefined,
       body: opts.body !== undefined ? (isFormData ? opts.body : JSON.stringify(opts.body)) : undefined,
