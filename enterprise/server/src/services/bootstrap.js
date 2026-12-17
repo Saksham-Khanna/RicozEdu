@@ -21,14 +21,19 @@ import { ActivityLog } from "../models/activityLog.model.js";
 export async function ensureBootstrap() {
   try {
     const email = (process.env.SUPERADMIN_EMAIL || "superadmin@ricozedu.com").toLowerCase();
-    const passwordHash = await bcrypt.hash(process.env.SUPERADMIN_PASSWORD || "Admin@12345", 10);
-    await User.findOneAndUpdate(
-      { email },
-      { email, name: "Platform Administrator", role: "super_admin", passwordHash, status: "active" },
-      { upsert: true, new: true }
-    );
+    const existingSa = await User.findOne({ email });
+    if (!existingSa) {
+      const passwordHash = await bcrypt.hash(process.env.SUPERADMIN_PASSWORD || "Admin@12345", 10);
+      await User.create({
+        email,
+        name: "Platform Administrator",
+        role: "super_admin",
+        passwordHash,
+        status: "active",
+      });
+    }
 
-    if (process.env.SEED_DEMO !== "false") {
+    if (process.env.SEED_DEMO === "true") {
       const demoAdmin = await User.findOne({ email: "admin@nbu.edu" });
       if (!demoAdmin) {
         await seedDemo();
