@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "src": "/[^.]+", "destination": "/index.html" },
+    { "src": "/(.*)", "destination": "/$1" }
+  ]
+}
