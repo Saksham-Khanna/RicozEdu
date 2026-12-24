@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import dns from "dns";
-import { MongoMemoryServer } from "mongodb-memory-server";
 
 dotenv.config();
 
@@ -19,19 +18,7 @@ export async function connectDB() {
     await mongoose.connect(MONGO_URI);
     console.log("[db] Connected to MongoDB successfully");
   } catch (error) {
-    console.warn("[db] MongoDB connection error with MONGO_URI:", error.message);
-    if (process.env.NODE_ENV !== "production") {
-      console.log("[db] Falling back to MongoMemoryServer for development...");
-      try {
-        const mongoServer = await MongoMemoryServer.create();
-        const uri = mongoServer.getUri();
-        await mongoose.connect(uri);
-        console.log("[db] Connected to MongoMemoryServer successfully at", uri);
-        return;
-      } catch (memError) {
-        console.error("[db] MongoMemoryServer fallback failed:", memError);
-      }
-    }
+    console.error("[db] MongoDB connection error:", error.message);
     process.exit(1);
   }
 }
