@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@rollup/rollup-linux-x64-gnu": "^4.70.2",
     "@tailwindcss/postcss": "^4.3.5",
     "axios": "^1.7.9",
     "clsx": "^2.1.1",
