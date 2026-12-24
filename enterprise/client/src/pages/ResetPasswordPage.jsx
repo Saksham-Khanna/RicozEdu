@@ -8,6 +8,7 @@ export default function ResetPasswordPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState(params.get("email") || "");
   const [token, setToken] = useState(params.get("token") || "");
+  const [otp, setOtp] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -15,6 +16,10 @@ export default function ResetPasswordPage() {
 
   async function submit(e) {
     e.preventDefault();
+    if (!token && !otp) {
+      setError("Please enter either your 6-digit OTP code or reset token");
+      return;
+    }
     if (password.length < 8) {
       setError("Password must be at least 8 characters");
       return;
@@ -22,7 +27,7 @@ export default function ResetPasswordPage() {
     setError("");
     setBusy(true);
     try {
-      await post("/api/auth/reset-password", { email, token, password });
+      await post("/api/auth/reset-password", { email, token: token || undefined, otp: otp || undefined, password });
       setSuccess(true);
       setTimeout(() => navigate("/login"), 2000);
     } catch (err) {
@@ -42,7 +47,8 @@ export default function ResetPasswordPage() {
         <form onSubmit={submit} noValidate className="mt-6 space-y-4">
           {error && <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
           <Input label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <Input label="Reset Token" value={token} onChange={(e) => setToken(e.target.value)} required />
+          <Input label="6-Digit OTP Code (from email)" placeholder="e.g. 123456" value={otp} onChange={(e) => setOtp(e.target.value)} maxLength={6} />
+          <Input label="Reset Token (or link)" value={token} onChange={(e) => setToken(e.target.value)} />
           <Input label="New Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           <Button type="submit" loading={busy} className="w-full">Update password</Button>
         </form>

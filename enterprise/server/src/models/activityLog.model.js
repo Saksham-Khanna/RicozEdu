@@ -2,8 +2,8 @@ import mongoose from "mongoose";
 
 const ActivityLogSchema = new mongoose.Schema(
   {
-    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", index: true },
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", index: true },
+    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution" },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
     action: { type: String, required: true },
     entity: { type: String },
     details: { type: String },

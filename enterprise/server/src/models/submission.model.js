@@ -2,9 +2,9 @@ import mongoose from "mongoose";
 
 const SubmissionSchema = new mongoose.Schema(
   {
-    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true, index: true },
-    assignmentId: { type: mongoose.Schema.Types.ObjectId, ref: "Assignment", required: true, index: true },
-    studentId: { type: mongoose.Schema.Types.ObjectId, ref: "Student", required: true, index: true },
+    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true },
+    assignmentId: { type: mongoose.Schema.Types.ObjectId, ref: "Assignment", required: true },
+    studentId: { type: mongoose.Schema.Types.ObjectId, ref: "Student", required: true },
     content: { type: String },
     fileUrl: { type: String },
     status: { type: String, required: true, default: "submitted" }, // submitted | late | graded

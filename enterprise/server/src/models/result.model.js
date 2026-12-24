@@ -2,9 +2,9 @@ import mongoose from "mongoose";
 
 const ResultSchema = new mongoose.Schema(
   {
-    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true, index: true },
-    examId: { type: mongoose.Schema.Types.ObjectId, ref: "Examination", required: true, index: true },
-    studentId: { type: mongoose.Schema.Types.ObjectId, ref: "Student", required: true, index: true },
+    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true },
+    examId: { type: mongoose.Schema.Types.ObjectId, ref: "Examination", required: true },
+    studentId: { type: mongoose.Schema.Types.ObjectId, ref: "Student", required: true },
     marks: { type: Number, required: true },
     grade: { type: String, required: true },
     remarks: { type: String },

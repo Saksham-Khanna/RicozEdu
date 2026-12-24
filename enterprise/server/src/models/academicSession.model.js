@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const AcademicSessionSchema = new mongoose.Schema(
   {
-    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true, index: true },
+    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true },
     name: { type: String, required: true },
     startDate: { type: String, required: true }, // YYYY-MM-DD
     endDate: { type: String, required: true }, // YYYY-MM-DD

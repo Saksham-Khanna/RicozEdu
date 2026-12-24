@@ -16,6 +16,5 @@ const UserSchema = new mongoose.Schema(
 );
 
 UserSchema.index({ institutionId: 1, role: 1 });
-UserSchema.index({ email: 1 });
 
 export const User = mongoose.model("User", UserSchema);

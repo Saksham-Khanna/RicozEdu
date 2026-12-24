@@ -25,6 +25,8 @@ import { sessionsRoutes } from "./routes/sessions.routes.js";
 import { subjectsRoutes } from "./routes/subjects.routes.js";
 import { healthRoutes } from "./routes/health.routes.js";
 import { storageRoutes } from "./routes/storage.routes.js";
+import { backupRoutes } from "./routes/backup.routes.js";
+import { paymentRoutes } from "./routes/payment.routes.js";
 
 dotenv.config();
 
@@ -90,6 +92,8 @@ app.use("/api/sessions", sessionsRoutes);
 app.use("/api/subjects", subjectsRoutes);
 app.use("/api/health", healthRoutes);
 app.use("/api/storage", storageRoutes);
+app.use("/api/backup", backupRoutes);
+app.use("/api/payments", paymentRoutes);
 
 app.use(handleError);
 
@@ -101,6 +105,14 @@ async function start() {
   await ensureBootstrap();
   server = app.listen(PORT, "0.0.0.0", () => {
     console.log(`[server] RicozEdu API running on port ${PORT}`);
+  });
+  server.on("error", (err) => {
+    if (err.code === "EADDRINUSE") {
+      console.error(`[server] Port ${PORT} is already in use. Please terminate any other running backend instances.`);
+      process.exit(1);
+    } else {
+      throw err;
+    }
   });
 }
 

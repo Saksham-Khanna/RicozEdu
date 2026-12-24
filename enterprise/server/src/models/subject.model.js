@@ -2,8 +2,8 @@ import mongoose from "mongoose";
 
 const SubjectSchema = new mongoose.Schema(
   {
-    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true, index: true },
-    courseId: { type: mongoose.Schema.Types.ObjectId, ref: "Course", required: true, index: true },
+    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true },
+    courseId: { type: mongoose.Schema.Types.ObjectId, ref: "Course", required: true },
     name: { type: String, required: true, trim: true },
     code: { type: String },
     description: { type: String },

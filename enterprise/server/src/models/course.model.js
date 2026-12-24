@@ -2,10 +2,10 @@ import mongoose from "mongoose";
 
 const CourseSchema = new mongoose.Schema(
   {
-    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true, index: true },
+    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true },
     departmentId: { type: mongoose.Schema.Types.ObjectId, ref: "Department" },
     sessionId: { type: mongoose.Schema.Types.ObjectId, ref: "AcademicSession" },
-    teacherId: { type: mongoose.Schema.Types.ObjectId, ref: "Teacher", index: true },
+    teacherId: { type: mongoose.Schema.Types.ObjectId, ref: "Teacher" },
     code: { type: String, required: true, trim: true },
     name: { type: String, required: true, trim: true },
     description: { type: String },

@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const DepartmentSchema = new mongoose.Schema(
   {
-    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true, index: true },
+    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true },
     name: { type: String, required: true, trim: true },
     code: { type: String, required: true, trim: true },
     headName: { type: String },

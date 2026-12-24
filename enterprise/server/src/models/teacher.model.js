@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const TeacherSchema = new mongoose.Schema(
   {
-    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true, index: true },
+    institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution", required: true },
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, unique: true },
     employeeCode: { type: String, required: true, trim: true },
     departmentId: { type: mongoose.Schema.Types.ObjectId, ref: "Department" },

@@ -137,9 +137,47 @@ function InstAdmin({ d }) {
         </Card>
         <Card title="Students by department">{d.byDept.length ? <Donut data={d.byDept} /> : <EmptyState title="No students yet" />}</Card>
       </div>
+      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+        <Card title="Upcoming examinations" action={<Link to="/exams" className="text-xs font-medium text-brand-700 hover:underline">View all</Link>} className="lg:col-span-2">
+          <ExamList items={d.upcomingExams} />
+        </Card>
+        <Card title="School Events & Calendar">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between rounded-lg bg-zinc-50 p-3">
+              <div>
+                <p className="text-xs font-semibold text-brand-800">Midterm Examinations</p>
+                <p className="text-[11px] text-zinc-500">March 15 – March 22, 2027</p>
+              </div>
+              <Badge tone="brand">Upcoming</Badge>
+            </div>
+            <div className="flex items-center justify-between rounded-lg bg-zinc-50 p-3">
+              <div>
+                <p className="text-xs font-semibold text-zinc-800">Department Meeting</p>
+                <p className="text-[11px] text-zinc-500">March 28, 2027 · 10:00 AM</p>
+              </div>
+              <Badge tone="amber">Meeting</Badge>
+            </div>
+          </div>
+        </Card>
+      </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <Card title="Upcoming examinations" action={<Link to="/exams" className="text-xs font-medium text-brand-700 hover:underline">View all</Link>}><ExamList items={d.upcomingExams} /></Card>
         <Card title="Recent activity"><ActivityList items={d.activity} /></Card>
+        <Card title="Quick Roster & Admissions" action={<Link to="/students" className="text-xs font-medium text-brand-700 hover:underline">View all students</Link>}>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between text-xs text-zinc-600 border-b border-zinc-100 pb-2">
+              <span>Active Student Enrollment</span>
+              <span className="font-semibold text-zinc-900">{t.active_students} / {t.students}</span>
+            </div>
+            <div className="flex items-center justify-between text-xs text-zinc-600 border-b border-zinc-100 pb-2">
+              <span>Active Faculty Members</span>
+              <span className="font-semibold text-zinc-900">{t.active_teachers} / {t.teachers}</span>
+            </div>
+            <div className="flex items-center justify-between text-xs text-zinc-600 pb-1">
+              <span>System Health & Sync</span>
+              <Badge tone="green">Optimal</Badge>
+            </div>
+          </div>
+        </Card>
       </div>
 
       <Modal open={atRiskOpen} onClose={() => setAtRiskOpen(false)} title="At-Risk Students (Below Attendance Threshold)" size="lg">

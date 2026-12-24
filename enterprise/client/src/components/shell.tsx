@@ -16,6 +16,8 @@ import {
   LogOut,
   Menu,
   Network,
+  Plus,
+  Search,
   Settings,
   UserCircle,
   Users,
@@ -256,9 +258,25 @@ export function Shell({ children }) {
           <button onClick={() => setOpen(true)} aria-label="Open menu" className="rounded-md p-1.5 text-zinc-500 hover:bg-zinc-100 lg:hidden">
             <Menu className="h-5 w-5" />
           </button>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 flex items-center gap-4">
             <Breadcrumbs />
+            <div className="hidden md:flex items-center relative max-w-xs w-full">
+              <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-400 pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Search students, courses..."
+                className="w-full rounded-lg border border-zinc-200 bg-zinc-50 pl-8 pr-3 py-1.5 text-xs text-zinc-800 placeholder:text-zinc-400 focus:bg-white focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && e.currentTarget.value.trim()) {
+                    navigate(`/students?q=${encodeURIComponent(e.currentTarget.value.trim())}`);
+                  }
+                }}
+              />
+            </div>
           </div>
+          <Link to="/students" title="Quick Add Student" className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-800 shadow-sm transition-colors">
+            <Plus className="h-3.5 w-3.5" /> Quick Add
+          </Link>
           <Link to="/notifications" aria-label="Notifications" className="relative rounded-lg p-2 text-zinc-500 hover:bg-zinc-100">
             <Bell className="h-[18px] w-[18px]" />
             {unread > 0 && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-brand-600 ring-2 ring-white" />}

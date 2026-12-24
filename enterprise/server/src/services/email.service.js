@@ -56,18 +56,23 @@ function escapeHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
-export async function sendPasswordResetEmail(to, resetUrl) {
+export async function sendPasswordResetEmail(to, resetUrl, otp) {
   const apiKey = process.env.BREVO_API_KEY;
   const from = process.env.SMTP_FROM || "no-reply@ricozedu.com";
 
   const safeResetUrl = escapeHtml(resetUrl);
   const safeEmail = escapeHtml(to);
+  const safeOtp = escapeHtml(otp || "------");
 
   const htmlContent = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e4e4e7; border-radius: 8px; background-color: #ffffff;">
       <h2 style="color: #771f3b; margin-top: 0;">RicozEdu Security</h2>
       <p style="color: #27272a; font-size: 14px;">You requested a password reset for your RicozEdu account (<strong>${safeEmail}</strong>).</p>
-      <p style="color: #27272a; font-size: 14px;">Click the secure button below to set a new password. This link is valid for 1 hour and can only be used once.</p>
+      <p style="color: #27272a; font-size: 14px;">Your 6-digit verification OTP code is:</p>
+      <div style="background-color: #f4f4f5; padding: 12px; text-align: center; font-size: 24px; font-weight: bold; letter-spacing: 4px; color: #771f3b; border-radius: 6px; margin: 16px 0;">
+        ${safeOtp}
+      </div>
+      <p style="color: #27272a; font-size: 14px;">Or click the secure button below to set a new password. This code and link are valid for 1 hour.</p>
       <div style="margin: 24px 0;">
         <a href="${safeResetUrl}" style="background-color: #771f3b; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: bold; display: inline-block;">Reset Password</a>
       </div>
@@ -80,7 +85,8 @@ export async function sendPasswordResetEmail(to, resetUrl) {
   const textContent = `
     RicozEdu Security\n\n
     You requested a password reset for your RicozEdu account (${to}).\n
-    Copy and paste the following link into your browser to reset your password (valid for 1 hour):\n\n
+    Your 6-digit verification OTP code is: ${otp}\n\n
+    Or copy and paste the following link into your browser to reset your password (valid for 1 hour):\n\n
     ${resetUrl}\n\n
     If you did not request this, please ignore this email.
   `;

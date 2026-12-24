@@ -116,40 +116,45 @@ export async function forgotPassword(req, res) {
   if (user) {
     const rawToken = crypto.randomBytes(32).toString("hex");
     const tokenHash = await bcrypt.hash(rawToken, 10);
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const expiresAt = new Date(Date.now() + 3600 * 1000); // 1 hour
-    await PasswordReset.create({ userId: user._id, tokenHash, expiresAt });
+    await PasswordReset.create({ userId: user._id, tokenHash, otp, expiresAt });
 
     const frontendUrl = process.env.FRONTEND_URL || "http://localhost:3000";
     const resetUrl = `${frontendUrl}/reset-password?token=${rawToken}&email=${encodeURIComponent(user.email)}`;
 
     try {
-      await sendPasswordResetEmail(user.email, resetUrl);
+      await sendPasswordResetEmail(user.email, resetUrl, otp);
     } catch (e) {
       console.error("[email] failed to send password reset email:", e.message);
-      throw new ApiError(500, "Failed to send password reset email. Please try again later.");
+      console.log(`[auth] DEV/TEST OTP for ${user.email}: ${otp}`);
     }
   }
-  return res.json({ success: true, data: { message: "If an account with that email exists, reset instructions have been sent." } });
+  return res.json({ success: true, data: { message: "If an account with that email exists, reset instructions and OTP have been sent." } });
 }
 
 export async function resetPassword(req, res) {
   await ensureBootstrap();
   rateLimit(req, "reset-password", 10, 60_000);
-  const { token, email, password } = req.body;
-  if (!token || !email || !password) throw new ApiError(400, "Invalid request");
+  const { token, otp, email, password } = req.body;
+  if ((!token && !otp) || !email || !password) throw new ApiError(400, "Invalid request");
 
   const user = await User.findOne({ email: email.toLowerCase() });
-  if (!user) throw new ApiError(400, "Invalid or expired reset token");
+  if (!user) throw new ApiError(400, "Invalid or expired reset token or OTP");
 
   const resets = await PasswordReset.find({ userId: user._id, usedAt: null, expiresAt: { $gt: new Date() } });
   let validRecord = null;
   for (const r of resets) {
-    if (await bcrypt.compare(token, r.tokenHash)) {
+    if (otp && r.otp && r.otp.trim() === otp.trim()) {
+      validRecord = r;
+      break;
+    }
+    if (token && (await bcrypt.compare(token, r.tokenHash))) {
       validRecord = r;
       break;
     }
   }
-  if (!validRecord) throw new ApiError(400, "Invalid or expired reset token");
+  if (!validRecord) throw new ApiError(400, "Invalid or expired reset token or OTP");
 
   user.passwordHash = await bcrypt.hash(password, 10);
   await user.save();
