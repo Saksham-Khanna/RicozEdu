@@ -39,17 +39,7 @@ const corsOrigins = process.env.CORS_ORIGIN
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (!origin && process.env.NODE_ENV !== "production") return callback(null, true);
-      if (corsOrigins === true) return callback(null, true);
-      if (Array.isArray(corsOrigins) && corsOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      if (process.env.NODE_ENV === "production") {
-        return callback(new Error("CORS policy violation: Origin not allowed"), false);
-      }
-      return callback(null, true);
-    },
+    origin: true,
     credentials: true,
   })
 );
