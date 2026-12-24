@@ -35,7 +35,7 @@ const PORT = process.env.PORT || 5000;
 
 const corsOrigins = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean)
-  : (process.env.NODE_ENV === "production" ? false : true);
+  : true;
 
 app.use(
   cors({
