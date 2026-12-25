@@ -82,6 +82,29 @@ export function useApi(url) {
   return { data, meta, loading, error, reload: load };
 }
 
+export function useList(base, initialFilters = {}, limit = 10) {
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [debounced, setDebounced] = useState("");
+  const [filters, setFilters] = useState(initialFilters);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebounced(search);
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  if (debounced) params.set("search", debounced);
+  Object.entries(filters).forEach(([k, v]) => v && params.set(k, v));
+  const url = `${base}${base.includes("?") ? "&" : "?"}${params.toString()}`;
+  return { page, setPage, search, setSearch, filters, setFilters, url };
+}
+
 export function downloadCSV(filename, rows) {
   if (!rows || !rows.length) return;
   const keys = Object.keys(rows[0]);
