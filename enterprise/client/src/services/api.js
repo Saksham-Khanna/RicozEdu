@@ -8,7 +8,7 @@ export class ApiClientError extends Error {
   }
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || (typeof window !== "undefined" && window.location.hostname !== "localhost" ? "https://ricozedu.onrender.com" : "");
+const API_BASE = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || "";
 
 export async function api(url, opts = {}) {
   const isFormData = opts.body instanceof FormData;
@@ -31,13 +31,17 @@ export async function api(url, opts = {}) {
   } catch {
     /* non-JSON */
   }
-  if (res.status === 401 && typeof window !== "undefined" && !window.location.pathname.startsWith("/login")) {
+  if (notesStatus401(res.status) && typeof window !== "undefined" && !window.location.pathname.startsWith("/login")) {
     window.location.href = "/login";
   }
   if (!res.ok || json.success === false) {
     throw new ApiClientError(res.status, json.error?.message ?? "Request failed", json.error?.fields);
   }
   return { data: json.data, meta: json.meta };
+}
+
+function notesStatus401(status) {
+  return status === 401;
 }
 
 export const get = api;
