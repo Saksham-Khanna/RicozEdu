@@ -82,25 +82,35 @@ export function useApi(url) {
   return { data, meta, loading, error, reload: load };
 }
 
-export function useList(base, initialFilters = {}, limit = 10) {
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
-  const [debounced, setDebounced] = useState("");
-  const [filters, setFilters] = useState(initialFilters);
+export function downloadCSV(filename, rows) {
+  if (!rows || !rows.length) return;
+  const keys = Object.keys(rows[0]);
+  const csv = [keys.join(","), ...rows.map((r) => keys.map((k) => JSON.stringify(r[k] ?? "")).join(","))].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
-  useEffect(() => {
-    const t = setTimeout(() => {
-      setDebounced(search);
-      setPage(1);
-    }, 300);
-    return () => clearTimeout(t);
-  }, [search]);
-
-  const params = new URLSearchParams();
-  params.set("page", String(page));
-  params.set("limit", String(limit));
-  if (debounced) params.set("search", debounced);
-  Object.entries(filters).forEach(([k, v]) => v && params.set(k, v));
-  const url = `${base}${base.includes("?") ? "&" : "?"}${params.toString()}`;
-  return { page, setPage, search, setSearch, filters, setFilters, url };
+export function parseCSV(file, cb) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const text = e.target.result;
+    const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (lines.length < 2) return cb([]);
+    const headers = lines[0].split(",").map((h) => h.replace(/^["']|["']$/g, "").trim());
+    const data = lines.slice(1).map((line) => {
+      const vals = line.split(",").map((v) => v.replace(/^["']|["']$/g, "").trim());
+      const obj = {};
+      headers.forEach((h, idx) => {
+        obj[h] = vals[idx] ?? "";
+      });
+      return obj;
+    });
+    cb(data);
+  };
+  reader.readAsText(file);
 }
