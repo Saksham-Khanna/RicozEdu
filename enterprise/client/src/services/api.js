@@ -8,7 +8,7 @@ export class ApiClientError extends Error {
   }
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || (typeof window !== "undefined" && window.location.hostname !== "localhost" ? "https://ricozedu.onrender.com" : "");
 
 export async function api(url, opts = {}) {
   const isFormData = opts.body instanceof FormData;
@@ -98,70 +98,5 @@ export function useList(base, initialFilters = {}, limit = 10) {
   if (debounced) params.set("search", debounced);
   Object.entries(filters).forEach(([k, v]) => v && params.set(k, v));
   const url = `${base}${base.includes("?") ? "&" : "?"}${params.toString()}`;
-  const q = useApi(url);
-
-  return {
-    rows: q.data ?? [],
-    meta: q.meta,
-    loading: q.loading,
-    error: q.error,
-    reload: q.reload,
-    page,
-    setPage,
-    search,
-    setSearch,
-    filters,
-    setFilter: (k, v) => {
-      setFilters((f) => ({ ...f, [k]: v }));
-      setPage(1);
-    },
-  };
-}
-
-export function downloadCSV(filename, rows) {
-  if (!rows.length) return;
-  const cols = Object.keys(rows[0]);
-  const esc = (v) => {
-    const s = v === null || v === undefined ? "" : String(v);
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
-  const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\n");
-  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-export function parseCSV(text) {
-  const rows = [];
-  let row = [];
-  let cur = "";
-  let q = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (q) {
-      if (ch === '"' && text[i + 1] === '"') {
-        cur += '"';
-        i++;
-      } else if (ch === '"') q = false;
-      else cur += ch;
-    } else if (ch === '"') q = true;
-    else if (ch === ",") {
-      row.push(cur);
-      cur = "";
-    } else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && text[i + 1] === "\n") i++;
-      row.push(cur);
-      cur = "";
-      if (row.some((c) => c.trim())) rows.push(row);
-      row = [];
-    } else cur += ch;
-  }
-  row.push(cur);
-  if (row.some((c) => c.trim())) rows.push(row);
-  if (rows.length < 2) return [];
-  const head = rows[0].map((h) => h.trim().replace(/[\s_-]+/g, "").toLowerCase());
-  return rows.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? "").trim()])));
+  return { page, setPage, search, setSearch, filters, setFilters, url };
 }
